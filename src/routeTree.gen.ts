@@ -9,38 +9,284 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as UserRouteImport } from './routes/_user'
+import { Route as AdminRouteImport } from './routes/_admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as UserSkillGapRouteImport } from './routes/_user.skill-gap'
+import { Route as UserResumeBuilderRouteImport } from './routes/_user.resume-builder'
+import { Route as UserResumeAnalyzerRouteImport } from './routes/_user.resume-analyzer'
+import { Route as UserProfileRouteImport } from './routes/_user.profile'
+import { Route as UserMockInterviewRouteImport } from './routes/_user.mock-interview'
+import { Route as UserDashboardRouteImport } from './routes/_user.dashboard'
+import { Route as UserCoverLetterRouteImport } from './routes/_user.cover-letter'
+import { Route as AdminAdminUsersRouteImport } from './routes/_admin.admin.users'
+import { Route as AdminAdminJobRolesRouteImport } from './routes/_admin.admin.job-roles'
+import { Route as AdminAdminDashboardRouteImport } from './routes/_admin.admin.dashboard'
+import { Route as AdminAdminAnalyticsRouteImport } from './routes/_admin.admin.analytics'
 
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserRoute = UserRouteImport.update({
+  id: '/_user',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/_admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UserSkillGapRoute = UserSkillGapRouteImport.update({
+  id: '/skill-gap',
+  path: '/skill-gap',
+  getParentRoute: () => UserRoute,
+} as any)
+const UserResumeBuilderRoute = UserResumeBuilderRouteImport.update({
+  id: '/resume-builder',
+  path: '/resume-builder',
+  getParentRoute: () => UserRoute,
+} as any)
+const UserResumeAnalyzerRoute = UserResumeAnalyzerRouteImport.update({
+  id: '/resume-analyzer',
+  path: '/resume-analyzer',
+  getParentRoute: () => UserRoute,
+} as any)
+const UserProfileRoute = UserProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => UserRoute,
+} as any)
+const UserMockInterviewRoute = UserMockInterviewRouteImport.update({
+  id: '/mock-interview',
+  path: '/mock-interview',
+  getParentRoute: () => UserRoute,
+} as any)
+const UserDashboardRoute = UserDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => UserRoute,
+} as any)
+const UserCoverLetterRoute = UserCoverLetterRouteImport.update({
+  id: '/cover-letter',
+  path: '/cover-letter',
+  getParentRoute: () => UserRoute,
+} as any)
+const AdminAdminUsersRoute = AdminAdminUsersRouteImport.update({
+  id: '/admin/users',
+  path: '/admin/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminJobRolesRoute = AdminAdminJobRolesRouteImport.update({
+  id: '/admin/job-roles',
+  path: '/admin/job-roles',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminDashboardRoute = AdminAdminDashboardRouteImport.update({
+  id: '/admin/dashboard',
+  path: '/admin/dashboard',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminAnalyticsRoute = AdminAdminAnalyticsRouteImport.update({
+  id: '/admin/analytics',
+  path: '/admin/analytics',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/login': typeof LoginRoute
+  '/pricing': typeof PricingRoute
+  '/signup': typeof SignupRoute
+  '/cover-letter': typeof UserCoverLetterRoute
+  '/dashboard': typeof UserDashboardRoute
+  '/mock-interview': typeof UserMockInterviewRoute
+  '/profile': typeof UserProfileRoute
+  '/resume-analyzer': typeof UserResumeAnalyzerRoute
+  '/resume-builder': typeof UserResumeBuilderRoute
+  '/skill-gap': typeof UserSkillGapRoute
+  '/admin/analytics': typeof AdminAdminAnalyticsRoute
+  '/admin/dashboard': typeof AdminAdminDashboardRoute
+  '/admin/job-roles': typeof AdminAdminJobRolesRoute
+  '/admin/users': typeof AdminAdminUsersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/login': typeof LoginRoute
+  '/pricing': typeof PricingRoute
+  '/signup': typeof SignupRoute
+  '/cover-letter': typeof UserCoverLetterRoute
+  '/dashboard': typeof UserDashboardRoute
+  '/mock-interview': typeof UserMockInterviewRoute
+  '/profile': typeof UserProfileRoute
+  '/resume-analyzer': typeof UserResumeAnalyzerRoute
+  '/resume-builder': typeof UserResumeBuilderRoute
+  '/skill-gap': typeof UserSkillGapRoute
+  '/admin/analytics': typeof AdminAdminAnalyticsRoute
+  '/admin/dashboard': typeof AdminAdminDashboardRoute
+  '/admin/job-roles': typeof AdminAdminJobRolesRoute
+  '/admin/users': typeof AdminAdminUsersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_admin': typeof AdminRouteWithChildren
+  '/_user': typeof UserRouteWithChildren
+  '/about': typeof AboutRoute
+  '/login': typeof LoginRoute
+  '/pricing': typeof PricingRoute
+  '/signup': typeof SignupRoute
+  '/_user/cover-letter': typeof UserCoverLetterRoute
+  '/_user/dashboard': typeof UserDashboardRoute
+  '/_user/mock-interview': typeof UserMockInterviewRoute
+  '/_user/profile': typeof UserProfileRoute
+  '/_user/resume-analyzer': typeof UserResumeAnalyzerRoute
+  '/_user/resume-builder': typeof UserResumeBuilderRoute
+  '/_user/skill-gap': typeof UserSkillGapRoute
+  '/_admin/admin/analytics': typeof AdminAdminAnalyticsRoute
+  '/_admin/admin/dashboard': typeof AdminAdminDashboardRoute
+  '/_admin/admin/job-roles': typeof AdminAdminJobRolesRoute
+  '/_admin/admin/users': typeof AdminAdminUsersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/login'
+    | '/pricing'
+    | '/signup'
+    | '/cover-letter'
+    | '/dashboard'
+    | '/mock-interview'
+    | '/profile'
+    | '/resume-analyzer'
+    | '/resume-builder'
+    | '/skill-gap'
+    | '/admin/analytics'
+    | '/admin/dashboard'
+    | '/admin/job-roles'
+    | '/admin/users'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/login'
+    | '/pricing'
+    | '/signup'
+    | '/cover-letter'
+    | '/dashboard'
+    | '/mock-interview'
+    | '/profile'
+    | '/resume-analyzer'
+    | '/resume-builder'
+    | '/skill-gap'
+    | '/admin/analytics'
+    | '/admin/dashboard'
+    | '/admin/job-roles'
+    | '/admin/users'
+  id:
+    | '__root__'
+    | '/'
+    | '/_admin'
+    | '/_user'
+    | '/about'
+    | '/login'
+    | '/pricing'
+    | '/signup'
+    | '/_user/cover-letter'
+    | '/_user/dashboard'
+    | '/_user/mock-interview'
+    | '/_user/profile'
+    | '/_user/resume-analyzer'
+    | '/_user/resume-builder'
+    | '/_user/skill-gap'
+    | '/_admin/admin/analytics'
+    | '/_admin/admin/dashboard'
+    | '/_admin/admin/job-roles'
+    | '/_admin/admin/users'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  UserRoute: typeof UserRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  LoginRoute: typeof LoginRoute
+  PricingRoute: typeof PricingRoute
+  SignupRoute: typeof SignupRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_user': {
+      id: '/_user'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof UserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_admin': {
+      id: '/_admin'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +294,132 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_user/skill-gap': {
+      id: '/_user/skill-gap'
+      path: '/skill-gap'
+      fullPath: '/skill-gap'
+      preLoaderRoute: typeof UserSkillGapRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_user/resume-builder': {
+      id: '/_user/resume-builder'
+      path: '/resume-builder'
+      fullPath: '/resume-builder'
+      preLoaderRoute: typeof UserResumeBuilderRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_user/resume-analyzer': {
+      id: '/_user/resume-analyzer'
+      path: '/resume-analyzer'
+      fullPath: '/resume-analyzer'
+      preLoaderRoute: typeof UserResumeAnalyzerRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_user/profile': {
+      id: '/_user/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof UserProfileRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_user/mock-interview': {
+      id: '/_user/mock-interview'
+      path: '/mock-interview'
+      fullPath: '/mock-interview'
+      preLoaderRoute: typeof UserMockInterviewRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_user/dashboard': {
+      id: '/_user/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof UserDashboardRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_user/cover-letter': {
+      id: '/_user/cover-letter'
+      path: '/cover-letter'
+      fullPath: '/cover-letter'
+      preLoaderRoute: typeof UserCoverLetterRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_admin/admin/users': {
+      id: '/_admin/admin/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminAdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin/job-roles': {
+      id: '/_admin/admin/job-roles'
+      path: '/admin/job-roles'
+      fullPath: '/admin/job-roles'
+      preLoaderRoute: typeof AdminAdminJobRolesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin/dashboard': {
+      id: '/_admin/admin/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminAdminDashboardRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin/analytics': {
+      id: '/_admin/admin/analytics'
+      path: '/admin/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AdminAdminAnalyticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminAdminAnalyticsRoute: typeof AdminAdminAnalyticsRoute
+  AdminAdminDashboardRoute: typeof AdminAdminDashboardRoute
+  AdminAdminJobRolesRoute: typeof AdminAdminJobRolesRoute
+  AdminAdminUsersRoute: typeof AdminAdminUsersRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAdminAnalyticsRoute: AdminAdminAnalyticsRoute,
+  AdminAdminDashboardRoute: AdminAdminDashboardRoute,
+  AdminAdminJobRolesRoute: AdminAdminJobRolesRoute,
+  AdminAdminUsersRoute: AdminAdminUsersRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface UserRouteChildren {
+  UserCoverLetterRoute: typeof UserCoverLetterRoute
+  UserDashboardRoute: typeof UserDashboardRoute
+  UserMockInterviewRoute: typeof UserMockInterviewRoute
+  UserProfileRoute: typeof UserProfileRoute
+  UserResumeAnalyzerRoute: typeof UserResumeAnalyzerRoute
+  UserResumeBuilderRoute: typeof UserResumeBuilderRoute
+  UserSkillGapRoute: typeof UserSkillGapRoute
+}
+
+const UserRouteChildren: UserRouteChildren = {
+  UserCoverLetterRoute: UserCoverLetterRoute,
+  UserDashboardRoute: UserDashboardRoute,
+  UserMockInterviewRoute: UserMockInterviewRoute,
+  UserProfileRoute: UserProfileRoute,
+  UserResumeAnalyzerRoute: UserResumeAnalyzerRoute,
+  UserResumeBuilderRoute: UserResumeBuilderRoute,
+  UserSkillGapRoute: UserSkillGapRoute,
+}
+
+const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  UserRoute: UserRouteWithChildren,
+  AboutRoute: AboutRoute,
+  LoginRoute: LoginRoute,
+  PricingRoute: PricingRoute,
+  SignupRoute: SignupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
