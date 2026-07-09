@@ -14,6 +14,7 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as UserRouteImport } from './routes/_user'
+import { Route as AdminRouteImport } from './routes/_admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as UserSkillGapRouteImport } from './routes/_user.skill-gap'
 import { Route as UserResumeBuilderRouteImport } from './routes/_user.resume-builder'
@@ -22,6 +23,10 @@ import { Route as UserProfileRouteImport } from './routes/_user.profile'
 import { Route as UserMockInterviewRouteImport } from './routes/_user.mock-interview'
 import { Route as UserDashboardRouteImport } from './routes/_user.dashboard'
 import { Route as UserCoverLetterRouteImport } from './routes/_user.cover-letter'
+import { Route as AdminAdminUsersRouteImport } from './routes/_admin.admin.users'
+import { Route as AdminAdminJobRolesRouteImport } from './routes/_admin.admin.job-roles'
+import { Route as AdminAdminDashboardRouteImport } from './routes/_admin.admin.dashboard'
+import { Route as AdminAdminAnalyticsRouteImport } from './routes/_admin.admin.analytics'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -45,6 +50,10 @@ const AboutRoute = AboutRouteImport.update({
 } as any)
 const UserRoute = UserRouteImport.update({
   id: '/_user',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/_admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -87,6 +96,26 @@ const UserCoverLetterRoute = UserCoverLetterRouteImport.update({
   path: '/cover-letter',
   getParentRoute: () => UserRoute,
 } as any)
+const AdminAdminUsersRoute = AdminAdminUsersRouteImport.update({
+  id: '/admin/users',
+  path: '/admin/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminJobRolesRoute = AdminAdminJobRolesRouteImport.update({
+  id: '/admin/job-roles',
+  path: '/admin/job-roles',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminDashboardRoute = AdminAdminDashboardRouteImport.update({
+  id: '/admin/dashboard',
+  path: '/admin/dashboard',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminAnalyticsRoute = AdminAdminAnalyticsRouteImport.update({
+  id: '/admin/analytics',
+  path: '/admin/analytics',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -101,6 +130,10 @@ export interface FileRoutesByFullPath {
   '/resume-analyzer': typeof UserResumeAnalyzerRoute
   '/resume-builder': typeof UserResumeBuilderRoute
   '/skill-gap': typeof UserSkillGapRoute
+  '/admin/analytics': typeof AdminAdminAnalyticsRoute
+  '/admin/dashboard': typeof AdminAdminDashboardRoute
+  '/admin/job-roles': typeof AdminAdminJobRolesRoute
+  '/admin/users': typeof AdminAdminUsersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -115,10 +148,15 @@ export interface FileRoutesByTo {
   '/resume-analyzer': typeof UserResumeAnalyzerRoute
   '/resume-builder': typeof UserResumeBuilderRoute
   '/skill-gap': typeof UserSkillGapRoute
+  '/admin/analytics': typeof AdminAdminAnalyticsRoute
+  '/admin/dashboard': typeof AdminAdminDashboardRoute
+  '/admin/job-roles': typeof AdminAdminJobRolesRoute
+  '/admin/users': typeof AdminAdminUsersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_admin': typeof AdminRouteWithChildren
   '/_user': typeof UserRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
@@ -131,6 +169,10 @@ export interface FileRoutesById {
   '/_user/resume-analyzer': typeof UserResumeAnalyzerRoute
   '/_user/resume-builder': typeof UserResumeBuilderRoute
   '/_user/skill-gap': typeof UserSkillGapRoute
+  '/_admin/admin/analytics': typeof AdminAdminAnalyticsRoute
+  '/_admin/admin/dashboard': typeof AdminAdminDashboardRoute
+  '/_admin/admin/job-roles': typeof AdminAdminJobRolesRoute
+  '/_admin/admin/users': typeof AdminAdminUsersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -147,6 +189,10 @@ export interface FileRouteTypes {
     | '/resume-analyzer'
     | '/resume-builder'
     | '/skill-gap'
+    | '/admin/analytics'
+    | '/admin/dashboard'
+    | '/admin/job-roles'
+    | '/admin/users'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -161,9 +207,14 @@ export interface FileRouteTypes {
     | '/resume-analyzer'
     | '/resume-builder'
     | '/skill-gap'
+    | '/admin/analytics'
+    | '/admin/dashboard'
+    | '/admin/job-roles'
+    | '/admin/users'
   id:
     | '__root__'
     | '/'
+    | '/_admin'
     | '/_user'
     | '/about'
     | '/login'
@@ -176,10 +227,15 @@ export interface FileRouteTypes {
     | '/_user/resume-analyzer'
     | '/_user/resume-builder'
     | '/_user/skill-gap'
+    | '/_admin/admin/analytics'
+    | '/_admin/admin/dashboard'
+    | '/_admin/admin/job-roles'
+    | '/_admin/admin/users'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
   UserRoute: typeof UserRouteWithChildren
   AboutRoute: typeof AboutRoute
   LoginRoute: typeof LoginRoute
@@ -222,6 +278,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof UserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_admin': {
+      id: '/_admin'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -280,8 +343,52 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UserCoverLetterRouteImport
       parentRoute: typeof UserRoute
     }
+    '/_admin/admin/users': {
+      id: '/_admin/admin/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminAdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin/job-roles': {
+      id: '/_admin/admin/job-roles'
+      path: '/admin/job-roles'
+      fullPath: '/admin/job-roles'
+      preLoaderRoute: typeof AdminAdminJobRolesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin/dashboard': {
+      id: '/_admin/admin/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminAdminDashboardRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin/analytics': {
+      id: '/_admin/admin/analytics'
+      path: '/admin/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AdminAdminAnalyticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
+
+interface AdminRouteChildren {
+  AdminAdminAnalyticsRoute: typeof AdminAdminAnalyticsRoute
+  AdminAdminDashboardRoute: typeof AdminAdminDashboardRoute
+  AdminAdminJobRolesRoute: typeof AdminAdminJobRolesRoute
+  AdminAdminUsersRoute: typeof AdminAdminUsersRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAdminAnalyticsRoute: AdminAdminAnalyticsRoute,
+  AdminAdminDashboardRoute: AdminAdminDashboardRoute,
+  AdminAdminJobRolesRoute: AdminAdminJobRolesRoute,
+  AdminAdminUsersRoute: AdminAdminUsersRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface UserRouteChildren {
   UserCoverLetterRoute: typeof UserCoverLetterRoute
@@ -307,6 +414,7 @@ const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
   UserRoute: UserRouteWithChildren,
   AboutRoute: AboutRoute,
   LoginRoute: LoginRoute,
