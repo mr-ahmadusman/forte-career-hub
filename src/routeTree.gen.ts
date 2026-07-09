@@ -15,10 +15,13 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as UserRouteImport } from './routes/_user'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as UserSkillGapRouteImport } from './routes/_user.skill-gap'
 import { Route as UserResumeBuilderRouteImport } from './routes/_user.resume-builder'
 import { Route as UserResumeAnalyzerRouteImport } from './routes/_user.resume-analyzer'
+import { Route as UserProfileRouteImport } from './routes/_user.profile'
 import { Route as UserMockInterviewRouteImport } from './routes/_user.mock-interview'
 import { Route as UserDashboardRouteImport } from './routes/_user.dashboard'
+import { Route as UserCoverLetterRouteImport } from './routes/_user.cover-letter'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -49,6 +52,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UserSkillGapRoute = UserSkillGapRouteImport.update({
+  id: '/skill-gap',
+  path: '/skill-gap',
+  getParentRoute: () => UserRoute,
+} as any)
 const UserResumeBuilderRoute = UserResumeBuilderRouteImport.update({
   id: '/resume-builder',
   path: '/resume-builder',
@@ -57,6 +65,11 @@ const UserResumeBuilderRoute = UserResumeBuilderRouteImport.update({
 const UserResumeAnalyzerRoute = UserResumeAnalyzerRouteImport.update({
   id: '/resume-analyzer',
   path: '/resume-analyzer',
+  getParentRoute: () => UserRoute,
+} as any)
+const UserProfileRoute = UserProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => UserRoute,
 } as any)
 const UserMockInterviewRoute = UserMockInterviewRouteImport.update({
@@ -69,6 +82,11 @@ const UserDashboardRoute = UserDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => UserRoute,
 } as any)
+const UserCoverLetterRoute = UserCoverLetterRouteImport.update({
+  id: '/cover-letter',
+  path: '/cover-letter',
+  getParentRoute: () => UserRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -76,10 +94,13 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
+  '/cover-letter': typeof UserCoverLetterRoute
   '/dashboard': typeof UserDashboardRoute
   '/mock-interview': typeof UserMockInterviewRoute
+  '/profile': typeof UserProfileRoute
   '/resume-analyzer': typeof UserResumeAnalyzerRoute
   '/resume-builder': typeof UserResumeBuilderRoute
+  '/skill-gap': typeof UserSkillGapRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -87,10 +108,13 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
+  '/cover-letter': typeof UserCoverLetterRoute
   '/dashboard': typeof UserDashboardRoute
   '/mock-interview': typeof UserMockInterviewRoute
+  '/profile': typeof UserProfileRoute
   '/resume-analyzer': typeof UserResumeAnalyzerRoute
   '/resume-builder': typeof UserResumeBuilderRoute
+  '/skill-gap': typeof UserSkillGapRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -100,10 +124,13 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
+  '/_user/cover-letter': typeof UserCoverLetterRoute
   '/_user/dashboard': typeof UserDashboardRoute
   '/_user/mock-interview': typeof UserMockInterviewRoute
+  '/_user/profile': typeof UserProfileRoute
   '/_user/resume-analyzer': typeof UserResumeAnalyzerRoute
   '/_user/resume-builder': typeof UserResumeBuilderRoute
+  '/_user/skill-gap': typeof UserSkillGapRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -113,10 +140,13 @@ export interface FileRouteTypes {
     | '/login'
     | '/pricing'
     | '/signup'
+    | '/cover-letter'
     | '/dashboard'
     | '/mock-interview'
+    | '/profile'
     | '/resume-analyzer'
     | '/resume-builder'
+    | '/skill-gap'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -124,10 +154,13 @@ export interface FileRouteTypes {
     | '/login'
     | '/pricing'
     | '/signup'
+    | '/cover-letter'
     | '/dashboard'
     | '/mock-interview'
+    | '/profile'
     | '/resume-analyzer'
     | '/resume-builder'
+    | '/skill-gap'
   id:
     | '__root__'
     | '/'
@@ -136,10 +169,13 @@ export interface FileRouteTypes {
     | '/login'
     | '/pricing'
     | '/signup'
+    | '/_user/cover-letter'
     | '/_user/dashboard'
     | '/_user/mock-interview'
+    | '/_user/profile'
     | '/_user/resume-analyzer'
     | '/_user/resume-builder'
+    | '/_user/skill-gap'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -195,6 +231,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_user/skill-gap': {
+      id: '/_user/skill-gap'
+      path: '/skill-gap'
+      fullPath: '/skill-gap'
+      preLoaderRoute: typeof UserSkillGapRouteImport
+      parentRoute: typeof UserRoute
+    }
     '/_user/resume-builder': {
       id: '/_user/resume-builder'
       path: '/resume-builder'
@@ -207,6 +250,13 @@ declare module '@tanstack/react-router' {
       path: '/resume-analyzer'
       fullPath: '/resume-analyzer'
       preLoaderRoute: typeof UserResumeAnalyzerRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_user/profile': {
+      id: '/_user/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof UserProfileRouteImport
       parentRoute: typeof UserRoute
     }
     '/_user/mock-interview': {
@@ -223,21 +273,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UserDashboardRouteImport
       parentRoute: typeof UserRoute
     }
+    '/_user/cover-letter': {
+      id: '/_user/cover-letter'
+      path: '/cover-letter'
+      fullPath: '/cover-letter'
+      preLoaderRoute: typeof UserCoverLetterRouteImport
+      parentRoute: typeof UserRoute
+    }
   }
 }
 
 interface UserRouteChildren {
+  UserCoverLetterRoute: typeof UserCoverLetterRoute
   UserDashboardRoute: typeof UserDashboardRoute
   UserMockInterviewRoute: typeof UserMockInterviewRoute
+  UserProfileRoute: typeof UserProfileRoute
   UserResumeAnalyzerRoute: typeof UserResumeAnalyzerRoute
   UserResumeBuilderRoute: typeof UserResumeBuilderRoute
+  UserSkillGapRoute: typeof UserSkillGapRoute
 }
 
 const UserRouteChildren: UserRouteChildren = {
+  UserCoverLetterRoute: UserCoverLetterRoute,
   UserDashboardRoute: UserDashboardRoute,
   UserMockInterviewRoute: UserMockInterviewRoute,
+  UserProfileRoute: UserProfileRoute,
   UserResumeAnalyzerRoute: UserResumeAnalyzerRoute,
   UserResumeBuilderRoute: UserResumeBuilderRoute,
+  UserSkillGapRoute: UserSkillGapRoute,
 }
 
 const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
