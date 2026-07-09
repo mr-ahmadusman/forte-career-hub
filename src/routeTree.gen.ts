@@ -13,7 +13,12 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as UserRouteImport } from './routes/_user'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as UserResumeBuilderRouteImport } from './routes/_user.resume-builder'
+import { Route as UserResumeAnalyzerRouteImport } from './routes/_user.resume-analyzer'
+import { Route as UserMockInterviewRouteImport } from './routes/_user.mock-interview'
+import { Route as UserDashboardRouteImport } from './routes/_user.dashboard'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -35,10 +40,34 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UserRoute = UserRouteImport.update({
+  id: '/_user',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const UserResumeBuilderRoute = UserResumeBuilderRouteImport.update({
+  id: '/resume-builder',
+  path: '/resume-builder',
+  getParentRoute: () => UserRoute,
+} as any)
+const UserResumeAnalyzerRoute = UserResumeAnalyzerRouteImport.update({
+  id: '/resume-analyzer',
+  path: '/resume-analyzer',
+  getParentRoute: () => UserRoute,
+} as any)
+const UserMockInterviewRoute = UserMockInterviewRouteImport.update({
+  id: '/mock-interview',
+  path: '/mock-interview',
+  getParentRoute: () => UserRoute,
+} as any)
+const UserDashboardRoute = UserDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => UserRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -47,6 +76,10 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
+  '/dashboard': typeof UserDashboardRoute
+  '/mock-interview': typeof UserMockInterviewRoute
+  '/resume-analyzer': typeof UserResumeAnalyzerRoute
+  '/resume-builder': typeof UserResumeBuilderRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,25 +87,64 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
+  '/dashboard': typeof UserDashboardRoute
+  '/mock-interview': typeof UserMockInterviewRoute
+  '/resume-analyzer': typeof UserResumeAnalyzerRoute
+  '/resume-builder': typeof UserResumeBuilderRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_user': typeof UserRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
+  '/_user/dashboard': typeof UserDashboardRoute
+  '/_user/mock-interview': typeof UserMockInterviewRoute
+  '/_user/resume-analyzer': typeof UserResumeAnalyzerRoute
+  '/_user/resume-builder': typeof UserResumeBuilderRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/login' | '/pricing' | '/signup'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/login'
+    | '/pricing'
+    | '/signup'
+    | '/dashboard'
+    | '/mock-interview'
+    | '/resume-analyzer'
+    | '/resume-builder'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/login' | '/pricing' | '/signup'
-  id: '__root__' | '/' | '/about' | '/login' | '/pricing' | '/signup'
+  to:
+    | '/'
+    | '/about'
+    | '/login'
+    | '/pricing'
+    | '/signup'
+    | '/dashboard'
+    | '/mock-interview'
+    | '/resume-analyzer'
+    | '/resume-builder'
+  id:
+    | '__root__'
+    | '/'
+    | '/_user'
+    | '/about'
+    | '/login'
+    | '/pricing'
+    | '/signup'
+    | '/_user/dashboard'
+    | '/_user/mock-interview'
+    | '/_user/resume-analyzer'
+    | '/_user/resume-builder'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  UserRoute: typeof UserRouteWithChildren
   AboutRoute: typeof AboutRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
@@ -109,6 +181,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_user': {
+      id: '/_user'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof UserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -116,11 +195,56 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_user/resume-builder': {
+      id: '/_user/resume-builder'
+      path: '/resume-builder'
+      fullPath: '/resume-builder'
+      preLoaderRoute: typeof UserResumeBuilderRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_user/resume-analyzer': {
+      id: '/_user/resume-analyzer'
+      path: '/resume-analyzer'
+      fullPath: '/resume-analyzer'
+      preLoaderRoute: typeof UserResumeAnalyzerRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_user/mock-interview': {
+      id: '/_user/mock-interview'
+      path: '/mock-interview'
+      fullPath: '/mock-interview'
+      preLoaderRoute: typeof UserMockInterviewRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_user/dashboard': {
+      id: '/_user/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof UserDashboardRouteImport
+      parentRoute: typeof UserRoute
+    }
   }
 }
 
+interface UserRouteChildren {
+  UserDashboardRoute: typeof UserDashboardRoute
+  UserMockInterviewRoute: typeof UserMockInterviewRoute
+  UserResumeAnalyzerRoute: typeof UserResumeAnalyzerRoute
+  UserResumeBuilderRoute: typeof UserResumeBuilderRoute
+}
+
+const UserRouteChildren: UserRouteChildren = {
+  UserDashboardRoute: UserDashboardRoute,
+  UserMockInterviewRoute: UserMockInterviewRoute,
+  UserResumeAnalyzerRoute: UserResumeAnalyzerRoute,
+  UserResumeBuilderRoute: UserResumeBuilderRoute,
+}
+
+const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  UserRoute: UserRouteWithChildren,
   AboutRoute: AboutRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
