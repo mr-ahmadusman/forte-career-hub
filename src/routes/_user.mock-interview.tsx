@@ -6,7 +6,7 @@ import { ChatBubble } from "../components/ChatBubble";
 import { interviewApi, type InterviewFeedback, type InterviewQuestion } from "../api/interviewApi";
 
 export const Route = createFileRoute("/_user/mock-interview")({
-  component: MockInterview;
+  component: MockInterview,
 });
 
 type Msg = { sender: "user" | "ai"; text: string; time: string };
