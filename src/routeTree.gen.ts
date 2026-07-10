@@ -24,6 +24,7 @@ import { Route as UserMockInterviewRouteImport } from './routes/_user.mock-inter
 import { Route as UserDashboardRouteImport } from './routes/_user.dashboard'
 import { Route as UserCoverLetterRouteImport } from './routes/_user.cover-letter'
 import { Route as AdminAdminUsersRouteImport } from './routes/_admin.admin.users'
+import { Route as AdminAdminProfileRouteImport } from './routes/_admin.admin.profile'
 import { Route as AdminAdminJobRolesRouteImport } from './routes/_admin.admin.job-roles'
 import { Route as AdminAdminDashboardRouteImport } from './routes/_admin.admin.dashboard'
 import { Route as AdminAdminAnalyticsRouteImport } from './routes/_admin.admin.analytics'
@@ -101,6 +102,11 @@ const AdminAdminUsersRoute = AdminAdminUsersRouteImport.update({
   path: '/admin/users',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAdminProfileRoute = AdminAdminProfileRouteImport.update({
+  id: '/admin/profile',
+  path: '/admin/profile',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAdminJobRolesRoute = AdminAdminJobRolesRouteImport.update({
   id: '/admin/job-roles',
   path: '/admin/job-roles',
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/admin/analytics': typeof AdminAdminAnalyticsRoute
   '/admin/dashboard': typeof AdminAdminDashboardRoute
   '/admin/job-roles': typeof AdminAdminJobRolesRoute
+  '/admin/profile': typeof AdminAdminProfileRoute
   '/admin/users': typeof AdminAdminUsersRoute
 }
 export interface FileRoutesByTo {
@@ -151,6 +158,7 @@ export interface FileRoutesByTo {
   '/admin/analytics': typeof AdminAdminAnalyticsRoute
   '/admin/dashboard': typeof AdminAdminDashboardRoute
   '/admin/job-roles': typeof AdminAdminJobRolesRoute
+  '/admin/profile': typeof AdminAdminProfileRoute
   '/admin/users': typeof AdminAdminUsersRoute
 }
 export interface FileRoutesById {
@@ -172,6 +180,7 @@ export interface FileRoutesById {
   '/_admin/admin/analytics': typeof AdminAdminAnalyticsRoute
   '/_admin/admin/dashboard': typeof AdminAdminDashboardRoute
   '/_admin/admin/job-roles': typeof AdminAdminJobRolesRoute
+  '/_admin/admin/profile': typeof AdminAdminProfileRoute
   '/_admin/admin/users': typeof AdminAdminUsersRoute
 }
 export interface FileRouteTypes {
@@ -192,6 +201,7 @@ export interface FileRouteTypes {
     | '/admin/analytics'
     | '/admin/dashboard'
     | '/admin/job-roles'
+    | '/admin/profile'
     | '/admin/users'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/admin/analytics'
     | '/admin/dashboard'
     | '/admin/job-roles'
+    | '/admin/profile'
     | '/admin/users'
   id:
     | '__root__'
@@ -230,6 +241,7 @@ export interface FileRouteTypes {
     | '/_admin/admin/analytics'
     | '/_admin/admin/dashboard'
     | '/_admin/admin/job-roles'
+    | '/_admin/admin/profile'
     | '/_admin/admin/users'
   fileRoutesById: FileRoutesById
 }
@@ -350,6 +362,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdminUsersRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/admin/profile': {
+      id: '/_admin/admin/profile'
+      path: '/admin/profile'
+      fullPath: '/admin/profile'
+      preLoaderRoute: typeof AdminAdminProfileRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_admin/admin/job-roles': {
       id: '/_admin/admin/job-roles'
       path: '/admin/job-roles'
@@ -378,6 +397,7 @@ interface AdminRouteChildren {
   AdminAdminAnalyticsRoute: typeof AdminAdminAnalyticsRoute
   AdminAdminDashboardRoute: typeof AdminAdminDashboardRoute
   AdminAdminJobRolesRoute: typeof AdminAdminJobRolesRoute
+  AdminAdminProfileRoute: typeof AdminAdminProfileRoute
   AdminAdminUsersRoute: typeof AdminAdminUsersRoute
 }
 
@@ -385,6 +405,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAdminAnalyticsRoute: AdminAdminAnalyticsRoute,
   AdminAdminDashboardRoute: AdminAdminDashboardRoute,
   AdminAdminJobRolesRoute: AdminAdminJobRolesRoute,
+  AdminAdminProfileRoute: AdminAdminProfileRoute,
   AdminAdminUsersRoute: AdminAdminUsersRoute,
 }
 
@@ -424,13 +445,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

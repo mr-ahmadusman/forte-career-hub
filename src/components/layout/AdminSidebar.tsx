@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Users, Briefcase, BarChart3, LogOut, Menu, X, Zap } from "lucide-react";
+import { LayoutDashboard, Users, Briefcase, BarChart3, UserCog, LogOut, Menu, X, Zap } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 
@@ -8,6 +8,7 @@ const items = [
   { to: "/admin/users", label: "Manage Users", icon: Users },
   { to: "/admin/job-roles", label: "Job Roles", icon: Briefcase },
   { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
+  { to: "/admin/profile", label: "Profile", icon: UserCog },
 ];
 
 export function AdminSidebar() {
