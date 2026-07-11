@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 
 const links = [
@@ -11,11 +11,34 @@ const links = [
 
 export function PublicNavbar() {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const lastY = useRef(0);
   const { isAuthenticated, user } = useAuth();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (y > 120 && y > lastY.current) setHidden(true);
+      else setHidden(false);
+      lastY.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-azure-light/40 bg-white/85 backdrop-blur-xl">
+    <header
+      className={`sticky top-0 z-50 border-b transition-all duration-300 will-change-transform ${
+        hidden ? "-translate-y-full" : "translate-y-0"
+      } ${
+        scrolled
+          ? "border-azure-light/40 bg-white/70 shadow-sm backdrop-blur-xl"
+          : "border-transparent bg-white/85 backdrop-blur-xl"
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold text-[#003152]">
           <span className="grid h-8 w-8 place-items-center rounded-lg azure-gradient text-white">
