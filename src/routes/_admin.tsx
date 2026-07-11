@@ -18,6 +18,7 @@ function AdminLayout() {
             <Outlet />
           </PageTransition>
         </div>
+        </main>
       </div>
     </ProtectedRoute>
   );
