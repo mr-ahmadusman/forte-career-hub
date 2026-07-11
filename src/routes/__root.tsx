@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
-  Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scripts,
+  Outlet, Link, createRootRouteWithContext, useRouter, useRouterState, HeadContent, Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "sonner";
@@ -8,6 +8,7 @@ import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "../context/AuthContext";
+import { SmoothScroll } from "../components/SmoothScroll";
 
 function NotFoundComponent() {
   return (
@@ -97,9 +98,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isDashboard =
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/admin") ||
+    ["/resume-analyzer", "/resume-builder", "/mock-interview", "/cover-letter", "/skill-gap", "/profile"].some(
+      (p) => pathname.startsWith(p),
+    );
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
+        {!isDashboard && <SmoothScroll />}
         <Outlet />
         <Toaster position="top-right" richColors closeButton />
       </AuthProvider>
