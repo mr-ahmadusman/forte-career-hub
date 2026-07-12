@@ -259,34 +259,39 @@ function StatHighlights() {
           </p>
         </div>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {HIGHLIGHTS.map((h, i) => {
-            const Icon = h.icon;
-            const val = useCount(h.n, inView);
-            return (
-              <motion.div
-                key={h.label}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="group relative overflow-hidden rounded-3xl border border-white/60 bg-white/70 p-6 shadow-md backdrop-blur-md transition hover:-translate-y-1 hover:shadow-xl"
-              >
-                <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#ADDFF1]/40 blur-2xl transition group-hover:bg-[#ADDFF1]/60" />
-                <div className="relative">
-                  <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#003152] text-white shadow-lg">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div className="mt-5 font-display text-4xl font-bold text-[#003152] sm:text-5xl">
-                    {val.toLocaleString()}{h.suffix}
-                  </div>
-                  <div className="mt-1 text-sm text-slate-600">{h.label}</div>
-                </div>
-              </motion.div>
-            );
-          })}
+          {HIGHLIGHTS.map((h, i) => (
+            <StatCard key={h.label} h={h} i={i} inView={inView} />
+          ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function StatCard({
+  h, i, inView,
+}: { h: (typeof HIGHLIGHTS)[number]; i: number; inView: boolean }) {
+  const Icon = h.icon;
+  const val = useCount(h.n, inView);
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: i * 0.08 }}
+      className="group relative overflow-hidden rounded-3xl border border-white/60 bg-white/70 p-6 shadow-md backdrop-blur-md transition hover:-translate-y-1 hover:shadow-xl"
+    >
+      <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#ADDFF1]/40 blur-2xl transition group-hover:bg-[#ADDFF1]/60" />
+      <div className="relative">
+        <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#003152] text-white shadow-lg">
+          <Icon className="h-5 w-5" />
+        </div>
+        <div className="mt-5 font-display text-4xl font-bold text-[#003152] sm:text-5xl">
+          {val.toLocaleString()}{h.suffix}
+        </div>
+        <div className="mt-1 text-sm text-slate-600">{h.label}</div>
+      </div>
+    </motion.div>
   );
 }
 
