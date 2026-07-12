@@ -262,6 +262,10 @@ function Home() {
         </div>
       </section>
 
+      {/* Enhanced sections: marquee, showcase, process, stat highlights (animated WebGL background) */}
+      <HomeEnhancedSections />
+
+
       {/* Stats */}
       <section className="py-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 sm:grid-cols-2 lg:grid-cols-4">
