@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { PublicNavbar } from "../components/layout/PublicNavbar";
 import { PublicFooter } from "../components/layout/PublicFooter";
+import { HomeEnhancedSections } from "../components/HomeEnhancedSections";
 import { HERO_SLIDES, TESTIMONIALS, FEATURES } from "../lib/mockData";
 
 export const Route = createFileRoute("/")({
